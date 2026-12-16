@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { track, distinctId, PLAN_NAMES } from '../lib/track';
 
 // Whop Elements is loaded by the <script data-whop-elements> tag in index.html.
 declare global {
@@ -30,6 +31,11 @@ const RETURN = (() => {
   const allowed = here.protocol === 'https:' || ['localhost', '127.0.0.1', '[::1]'].includes(here.hostname);
   return { url: allowed ? here.href : null, payment, status: payment ? status : null };
 })();
+
+// Financing / bank-redirect methods come back here with a result: record failures.
+if (RETURN.payment && RETURN.status && RETURN.status !== 'succeeded') {
+  track('checkout_payment_failed', { payment_id: RETURN.payment, status: RETURN.status, via: 'redirect_return' });
+}
 
 if (RETURN.status === 'succeeded' && RETURN.payment) {
   const next = new URL(AFTER_PURCHASE);
@@ -78,15 +84,39 @@ const WhopElementsCheckout: React.FC<WhopElementsCheckoutProps> = ({ planId, upg
     // Options lock when the checkout is created, so a plan change recreates the element.
     const target = document.createElement('div');
     containerRef.current.appendChild(target);
+    // The PostHog id goes on the Whop payment too, so each Whop payment can be
+    // matched to the visitor's path in PostHog.
+    const phId = distinctId();
+    const metadata: Record<string, string> = { source: 'landing', page: window.location.pathname };
+    if (upgradedFrom) metadata.upgraded_from = upgradedFrom;
+    if (phId) metadata.ph_distinct_id = phId;
     const handle = window.WhopElements().checkout.create({
       plan: planId,
       ...(RETURN.url ? { returnUrl: RETURN.url } : {}),
-      metadata: upgradedFrom ? { source: 'landing', upgraded_from: upgradedFrom } : { source: 'landing' },
+      metadata,
       appearance: APPEARANCE,
     });
     handle.create('checkout').mount(target);
     setReady(true);
+    const planProps = { plan: planId, plan_name: PLAN_NAMES[planId] || planId };
+    track('checkout_form_loaded', planProps);
+
+    // The payment form is an iframe, so clicks inside it are invisible to the
+    // page. When focus moves into it the window blurs: that marks the moment
+    // someone starts filling in the form.
+    let engaged = false;
+    const onBlur = () => {
+      setTimeout(() => {
+        const el = document.activeElement;
+        if (!engaged && el && el.tagName === 'IFRAME' && target.contains(el)) {
+          engaged = true;
+          track('checkout_form_engaged', planProps);
+        }
+      }, 0);
+    };
+    window.addEventListener('blur', onBlur);
     return () => {
+      window.removeEventListener('blur', onBlur);
       handle.teardown?.();
       target.remove();
     };

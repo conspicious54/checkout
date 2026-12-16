@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { track, PLAN_NAMES } from '../lib/track';
 import { Shield, Clock, CheckCircle, Star, Loader, Users, BookOpen, Calendar, MessageCircle, Award, Zap, TrendingUp, X, HelpCircle } from 'lucide-react';
 import WhopElementsCheckout from './WhopElementsCheckout';
 
@@ -37,6 +38,13 @@ const MainCheckoutPage: React.FC<MainCheckoutPageProps> = () => {
   const checkoutPlan = pricingOption === 'lifetime'
     ? (bundled ? LIFETIME_WITH_IDEA_PLAN : LIFETIME_PLAN)
     : SUBSCRIPTION_PLAN;
+
+  // Record the visit and every change of plan (one-time, bundle, monthly)
+  useEffect(() => {
+    track('checkout_plan_shown', { plan: checkoutPlan, plan_name: PLAN_NAMES[checkoutPlan], spots_param: spotsLeft });
+    // spotsLeft only labels the first view; later countdown changes aren't plan changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkoutPlan]);
 
   // Only one checkout is mounted, in whichever column layout is showing
   useEffect(() => {

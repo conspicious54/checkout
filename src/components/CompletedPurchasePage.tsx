@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { track } from '../lib/track';
 import { CheckCircle, Circle, Mail, FileText, Users, Search, UserCheck, ArrowRight, ExternalLink, Award, PlayCircle, BookOpen, MessageCircle, Factory, Palette, Sparkles, Video, Infinity as InfinityIcon, Gift } from 'lucide-react';
 
 interface CompletedPurchasePageProps {
@@ -110,6 +111,8 @@ const CompletedPurchasePage: React.FC<CompletedPurchasePageProps> = () => {
 
   useEffect(() => {
     document.title = "You're in! | Passion Product Formula";
+    const q = new URLSearchParams(window.location.search);
+    track('checkout_purchase_completed', { payment_id: q.get('payment_id') || q.get('receipt_id') || '' });
   }, []);
 
   const toggle = (id: string) => {
