@@ -112,7 +112,10 @@ const CompletedPurchasePage: React.FC<CompletedPurchasePageProps> = () => {
   useEffect(() => {
     document.title = "You're in! | Passion Product Formula";
     const q = new URLSearchParams(window.location.search);
-    track('checkout_purchase_completed', { payment_id: q.get('payment_id') || q.get('receipt_id') || '' });
+    track('checkout_purchase_completed', {
+      payment_id: q.get('payment_id') || q.get('receipt_id') || '',
+      $set: { ppf_purchased: true }, $set_once: { ppf_purchased_at: new Date().toISOString() },
+    });
   }, []);
 
   const toggle = (id: string) => {

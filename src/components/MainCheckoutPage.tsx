@@ -41,7 +41,10 @@ const MainCheckoutPage: React.FC<MainCheckoutPageProps> = () => {
 
   // Record the visit and every change of plan (one-time, bundle, monthly)
   useEffect(() => {
-    track('checkout_plan_shown', { plan: checkoutPlan, plan_name: PLAN_NAMES[checkoutPlan], spots_param: spotsLeft });
+    track('checkout_plan_shown', {
+      plan: checkoutPlan, plan_name: PLAN_NAMES[checkoutPlan], spots_param: spotsLeft,
+      $set: { seen_low_price_offer: true }, $set_once: { first_low_price_offer: 'ppf_497' },
+    });
     // spotsLeft only labels the first view; later countdown changes aren't plan changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkoutPlan]);
