@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { track, PLAN_NAMES } from '../lib/track';
+import { track, PLAN_NAMES, setPerson } from '../lib/track';
 import { Shield, Clock, CheckCircle, Star, Loader, Users, BookOpen, Calendar, MessageCircle, Award, Zap, TrendingUp, X, HelpCircle } from 'lucide-react';
 import WhopElementsCheckout from './WhopElementsCheckout';
 
@@ -43,8 +43,8 @@ const MainCheckoutPage: React.FC<MainCheckoutPageProps> = () => {
   useEffect(() => {
     track('checkout_plan_shown', {
       plan: checkoutPlan, plan_name: PLAN_NAMES[checkoutPlan], spots_param: spotsLeft,
-      $set: { seen_low_price_offer: true }, $set_once: { first_low_price_offer: 'ppf_497' },
     });
+    setPerson({ seen_low_price_offer: true }, { first_low_price_offer: 'ppf_497', first_low_price_offer_at: new Date().toISOString() });
     // spotsLeft only labels the first view; later countdown changes aren't plan changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkoutPlan]);
