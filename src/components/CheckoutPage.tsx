@@ -247,6 +247,18 @@ const CheckoutPage: React.FC<CheckoutPageProps> = () => {
 
                 <div className="bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
                   <div className="flex items-start space-x-4">
+                    <div className="bg-amber-100 p-3 rounded-xl">
+                      <Play className="w-6 h-6 text-amber-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900 mb-2">Weekly Live Q&A Calls (Lifetime Access)</h4>
+                      <p className="text-gray-600 leading-relaxed">Bring any question and get it answered live, every week, for as long as you're building.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                  <div className="flex items-start space-x-4">
                     <div className="bg-red-100 p-3 rounded-xl">
                       <MessageCircle className="w-6 h-6 text-red-600" />
                     </div>
@@ -315,7 +327,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-blue-900">Live Support</p>
-                    <p className="text-sm text-blue-700">Private community, accountability groups, and 2000+ Q&A database</p>
+                    <p className="text-sm text-blue-700">Weekly live Q&A calls, private community, accountability groups, and 2000+ Q&A database</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">

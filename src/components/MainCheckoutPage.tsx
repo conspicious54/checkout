@@ -424,6 +424,10 @@ const MainCheckoutPage: React.FC<MainCheckoutPageProps> = () => {
                       </li>
                       <li className="flex items-start space-x-2 text-gray-300">
                         <CheckCircle className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm">Weekly Live Q&A Calls (Lifetime Access)</span>
+                      </li>
+                      <li className="flex items-start space-x-2 text-gray-300">
+                        <CheckCircle className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
                         <span className="text-sm">2000+ Question Q&A Database</span>
                       </li>
                     </ul>
@@ -586,7 +590,7 @@ const MainCheckoutPage: React.FC<MainCheckoutPageProps> = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-white">Live Support</p>
-                    <p className="text-sm text-gray-300">Private community, accountability groups, and 2000+ Q&A database</p>
+                    <p className="text-sm text-gray-300">Weekly live Q&A calls, private community, accountability groups, and 2000+ Q&A database</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
